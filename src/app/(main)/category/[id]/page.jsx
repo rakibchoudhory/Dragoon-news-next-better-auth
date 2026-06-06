@@ -1,7 +1,7 @@
 import LeftSideBar from "@/components/homePage/news/LeftSideBar";
 import NewsCard from "@/components/homePage/news/NewsCard";
 import RightSideBar from "@/components/homePage/news/RightSideBar";
-import { getCategories, getNewsByCategoryId } from "@/lib/data";
+import { getCategories, getNewsByCategoryId } from "@/library/data";
 import React from "react";
 
 const NewsCategoryPage = async ({ params }) => {
@@ -30,9 +30,7 @@ const NewsCategoryPage = async ({ params }) => {
         <div className="space-y-4">
           {news.length > 0 ? (
             news.map((n) => {
-              return (
-                <NewsCard key={n._id} news={n}/>
-              );
+              return <NewsCard key={n._id} news={n} />;
             })
           ) : (
             <h2 className="font-bold text-center text-xl">No news found</h2>
